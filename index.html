@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riset Selera Musik 2025</title>
+    <!-- Tailwind CSS untuk styling cepat dan responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Roboto (Font standar Google Forms) -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f0ebf8; /* Warna background khas Google Forms */
+        }
+        .form-border-top {
+            border-top: 10px solid #673ab7; /* Warna ungu Google Forms */
+            border-radius: 8px 8px 0 0;
+        }
+        .focused-input:focus-within {
+            border-left: 4px solid #4285f4; /* Indikator fokus biru */
+        }
+        /* Animasi sederhana untuk modal */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .modal-animate {
+            animation: fadeIn 0.3s ease-out;
+        }
+        /* Styling untuk Range Slider agar mirip Linear Scale Google Form */
+        input[type=range] {
+            -webkit-appearance: none; 
+            background: transparent; 
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #673ab7;
+            cursor: pointer;
+            margin-top: -8px; 
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #d1d5db;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="py-8 px-4">
+
+    <div class="max-w-2xl mx-auto">
+        
+        <!-- Header Image / Banner -->
+        <div class="w-full h-32 bg-purple-600 rounded-t-lg mb-4 flex items-center justify-center overflow-hidden relative shadow-md">
+             <!-- Dekorasi Banner -->
+            <i class="fas fa-music text-9xl text-white opacity-20 absolute -left-4 -bottom-4"></i>
+            <i class="fas fa-record-vinyl text-8xl text-white opacity-20 absolute right-10 top-2"></i>
+            <i class="fas fa-microphone-alt text-6xl text-white opacity-10 absolute left-1/2 top-4"></i>
+        </div>
+
+        <!-- Form Utama -->
+        <form id="musicForm">
+            
+            <!-- Kartu Judul -->
+            <div class="bg-white rounded-lg shadow-sm mb-4 form-border-top p-6">
+                <h1 class="text-3xl font-medium text-gray-900 mb-2">Riset Selera Musik 2025</h1>
+                <p class="text-sm text-gray-600 mb-4">Halo! Kami sedang melakukan riset mendalam mengenai tren dan preferensi musik di tahun 2025. Data ini akan digunakan untuk menyusun laporan tren komunitas dan playlist tahunan. <br><br>Mohon isi dengan jujur sesuai kebiasaan Anda sehari-hari.</p>
+                <div class="text-red-500 text-xs border-t pt-2">* Menunjukkan pertanyaan wajib diisi</div>
+            </div>
+
+            <!-- BAGIAN 1: PROFIL PENDENGAR -->
+            
+            <!-- Pertanyaan 1: Nama -->
+            <div class="bg-white rounded-lg shadow-sm mb-4 p-6 border border-gray-200 transition-all duration-200 focused-input hover:shadow-md">
+                <label class="block text-base font-medium text-gray-800 mb-4">Nama Lengkap / Inisial <span class="text-red-500">*</span></label>
+                <input type="text" name="nama" required class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-purple-600 transition-colors bg-transparent placeholder-gray-400" placeholder="Jawaban Anda">
+            </div>
+
+            <!-- Pertanyaan 2: Usia (Baru) -->
+            <div class="bg-white rounded-lg shadow-sm mb-4 p-6 border border-gray-200 transition-all duration-200 focused-input hover:shadow-md">
+                <label class="block text-base font-medium text-gray-800 mb-4">Kelompok Usia</label>
+                <div class="space-y-3">
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="radio" name="usia" value="<18" class="w-5 h-5 text-purple-600 focus:ring-purple-500 border-gray-300">
+                        <span class="text-gray-700">Di bawah 18 tahun</span>
+                    </label>
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="radio" name="usia" value="18-24" class="w-5 h-5 text-purple-600 focus:ring-purple-500 border-gray-300">
+                        <span class="text-gray-700">18 - 24 tahun (Gen Z)</span>
+                    </label>
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="radio" name="usia" value="25-34" class="w-5 h-5 text-purple-600 focus:ring-purple-500 border-gray-300">
+                        <span class="text-gray-700">25 - 34 tahun (Millennial)</span>
+                    </label>
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="radio" name="usia" value="35+" class="w-5 h-5 text-purple-600 focus:ring-purple-500 border-gray-300">
+                        <span class="text-gray-700">35 tahun ke atas</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- BAGIAN 2: PREFERENSI & GENRE -->
+
+            <!-- Pertanyaan 3: Genre -->
+            <div class="bg-white rounded-lg shadow-sm mb-4 p-6 border border-gray-200 transition-all duration-200 focused-input hover:shadow-md">
+                <label class="block text-base font-medium text-gray-800 mb-4">Genre musik utama yang paling mendominasi playlist Anda? <span class="text-red-500">*</span></label>
+                <div class="space-y-3">
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="radio" name="genre" value="Pop" required class="w-5 h-5 text-purple-600 focus:ring-purple-500 border-gray-300">
+                        <span class="text-gray-700">Pop (Mainstream, Indie Pop)</span>
+                    </label>
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="radio" name="genre" value="Rock" class="w-5 h-5 text-purple-600 focus:ring-purple-500 border-gray-300">
+                        <span class="text-gray-700">Rock / Metal / Alternative</span>
+                    </label>
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="radio" name="genre" value="HipHop" class="w-5 h-5 text-purple-600 focus:ring-purple-500 border-gray-300">
+                        <span class="text-gray-700">Hip Hop / R&B / Rap</span>
+                    </label>
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="radio" name="genre" value="Jazz" class="w-5 h-5 text-purple-600 focus:ring-purple-500 border-gray-300">
+                        <span class="text-gray-700">Jazz / Blues / Soul</span>
+                    </label>
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="radio" name="genre" value="KPop" class="w-5 h-5 text-purple-600 focus:ring-purple-500 border-gray-300">
+                        <span class="text-gray-700">K-Pop / J-Pop</span>
+                    </label>
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="radio" name="genre" value="EDM" class="w-5 h-5 text-purple-600 focus:ring-purple-500 border-gray-300">
+                        <span class="text-gray-700">EDM / Electronic</span>
+                    </label>
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="radio" name="genre" value="Lokal" class="w-5 h-5 text-purple-600 focus:ring-purple-500 border-gray-300">
+                        <span class="text-gray-700">Dangdut / Koplo / Pop Lokal</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Pertanyaan 4: Platform (Checkbox) -->
+            <div class="bg-white rounded-lg shadow-sm mb-4 p-6 border border-gray-200 transition-all duration-200 focused-input hover:shadow-md">
+                <label class="block text-base font-medium text-gray-800 mb-4">Platform streaming yang Anda gunakan? (Boleh lebih dari satu) <span class="text-red-500">*</span></label>
+                <div class="space-y-3">
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="checkbox" name="platform" value="Spotify" class="w-5 h-5 text-purple-600 rounded focus:ring-purple-500 border-gray-300">
+                        <span class="text-gray-700">Spotify</span>
+                    </label>
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="checkbox" name="platform" value="YouTube" class="w-5 h-5 text-purple-600 rounded focus:ring-purple-500 border-gray-300">
+                        <span class="text-gray-700">YouTube Music / YouTube Premium</span>
+                    </label>
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="checkbox" name="platform" value="AppleMusic" class="w-5 h-5 text-purple-600 rounded focus:ring-purple-500 border-gray-300">
+                        <span class="text-gray-700">Apple Music</span>
+                    </label>
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="checkbox" name="platform" value="TikTokMusic" class="w-5 h-5 text-purple-600 rounded focus:ring-purple-500 border-gray-300">
+                        <span class="text-gray-700">TikTok Music / Resso</span>
+                    </label>
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="checkbox" name="platform" value="SoundCloud" class="w-5 h-5 text-purple-600 rounded focus:ring-purple-500 border-gray-300">
+                        <span class="text-gray-700">SoundCloud</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Pertanyaan 5: Status Langganan (Baru) -->
+            <div class="bg-white rounded-lg shadow-sm mb-4 p-6 border border-gray-200 transition-all duration-200 focused-input hover:shadow-md">
+                <label class="block text-base font-medium text-gray-800 mb-4">Status akun musik Anda saat ini?</label>
+                <div class="relative">
+                    <select name="status_akun" class="block w-full px-4 py-3 pr-8 leading-tight bg-white border border-gray-300 rounded appearance-none focus:outline-none focus:border-purple-600 focus:ring-1 focus:ring-purple-600">
+                        <option value="" disabled selected>Pilih status...</option>
+                        <option value="Gratis">Gratis (Mendengarkan iklan)</option>
+                        <option value="Premium Perorangan">Premium Berbayar (Perorangan)</option>
+                        <option value="Premium Family">Premium Berbayar (Paket Family/Duo)</option>
+                        <option value="Bajakan">Download MP3 Ilegal / Mod APK</option>
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                        <i class="fas fa-chevron-down text-xs"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BAGIAN 3: KEBIASAAN -->
+
+            <!-- Pertanyaan 6: Perangkat (Baru) -->
+            <div class="bg-white rounded-lg shadow-sm mb-4 p-6 border border-gray-200 transition-all duration-200 focused-input hover:shadow-md">
+                <label class="block text-base font-medium text-gray-800 mb-4">Perangkat apa yang PALING SERING Anda gunakan untuk mendengar musik?</label>
+                <div class="space-y-3">
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="radio" name="device" value="TWS/Earbuds" class="w-5 h-5 text-purple-600 focus:ring-purple-500 border-gray-300">
+                        <span class="text-gray-700">TWS / Wireless Earbuds</span>
+                    </label>
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="radio" name="device" value="WiredHeadphone" class="w-5 h-5 text-purple-600 focus:ring-purple-500 border-gray-300">
+                        <span class="text-gray-700">Headphone / Earphone Kabel</span>
+                    </label>
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="radio" name="device" value="SpeakerHP" class="w-5 h-5 text-purple-600 focus:ring-purple-500 border-gray-300">
+                        <span class="text-gray-700">Speaker HP Langsung (Loudspeaker)</span>
+                    </label>
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="radio" name="device" value="SpeakerBluetooth" class="w-5 h-5 text-purple-600 focus:ring-purple-500 border-gray-300">
+                        <span class="text-gray-700">Speaker Bluetooth / Smart Speaker</span>
+                    </label>
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="radio" name="device" value="Mobil" class="w-5 h-5 text-purple-600 focus:ring-purple-500 border-gray-300">
+                        <span class="text-gray-700">Audio Mobil saat perjalanan</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Pertanyaan 7: Sumber Penemuan Lagu (Baru - Checkbox) -->
+            <div class="bg-white rounded-lg shadow-sm mb-4 p-6 border border-gray-200 transition-all duration-200 focused-input hover:shadow-md">
+                <label class="block text-base font-medium text-gray-800 mb-4">Dari mana Anda biasanya menemukan lagu baru? (Boleh lebih dari satu)</label>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="checkbox" name="discovery" value="TikTok" class="w-5 h-5 text-purple-600 rounded focus:ring-purple-500 border-gray-300">
+                        <span class="text-gray-700">TikTok / Reels / Shorts</span>
+                    </label>
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="checkbox" name="discovery" value="Algoritma" class="w-5 h-5 text-purple-600 rounded focus:ring-purple-500 border-gray-300">
+                        <span class="text-gray-700">Rekomendasi Algoritma (Mix/Radio)</span>
+                    </label>
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="checkbox" name="discovery" value="Teman" class="w-5 h-5 text-purple-600 rounded focus:ring-purple-500 border-gray-300">
+                        <span class="text-gray-700">Rekomendasi Teman/Pacar</span>
+                    </label>
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="checkbox" name="discovery" value="Film" class="w-5 h-5 text-purple-600 rounded focus:ring-purple-500 border-gray-300">
+                        <span class="text-gray-700">Soundtrack Film / Series / Game</span>
+                    </label>
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="checkbox" name="discovery" value="Konser" class="w-5 h-5 text-purple-600 rounded focus:ring-purple-500 border-gray-300">
+                        <span class="text-gray-700">Konser / Festival</span>
+                    </label>
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="checkbox" name="discovery" value="Radio" class="w-5 h-5 text-purple-600 rounded focus:ring-purple-500 border-gray-300">
+                        <span class="text-gray-700">Radio FM Tradisional</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Pertanyaan 8: Skala Linear Lirik vs Beat (Baru) -->
+            <div class="bg-white rounded-lg shadow-sm mb-4 p-6 border border-gray-200 transition-all duration-200 focused-input hover:shadow-md">
+                <label class="block text-base font-medium text-gray-800 mb-6">Mana yang lebih penting bagi Anda: Lirik Lagu atau Beat/Musik?</label>
+                <div class="flex items-center justify-between text-sm text-gray-600 mb-2 px-2">
+                    <span>Musik/Beat (Vibe)</span>
+                    <span>Lirik (Makna)</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-gray-500 font-bold">1</span>
+                    <input type="range" name="lyric_preference" min="1" max="5" step="1" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                    <span class="text-gray-500 font-bold">5</span>
+                </div>
+                <div class="flex justify-between text-xs text-gray-400 mt-2 px-1">
+                    <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                </div>
+            </div>
+
+            <!-- Pertanyaan 9: Konser (Baru) -->
+            <div class="bg-white rounded-lg shadow-sm mb-4 p-6 border border-gray-200 transition-all duration-200 focused-input hover:shadow-md">
+                <label class="block text-base font-medium text-gray-800 mb-4">Seberapa sering Anda pergi ke konser musik atau gig live?</label>
+                <div class="space-y-3">
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="radio" name="konser" value="Rutin" class="w-5 h-5 text-purple-600 focus:ring-purple-500 border-gray-300">
+                        <span class="text-gray-700">Rutin (Beberapa kali setahun)</span>
+                    </label>
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="radio" name="konser" value="Jarang" class="w-5 h-5 text-purple-600 focus:ring-purple-500 border-gray-300">
+                        <span class="text-gray-700">Jarang (1-2 tahun sekali)</span>
+                    </label>
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="radio" name="konser" value="Belum" class="w-5 h-5 text-purple-600 focus:ring-purple-500 border-gray-300">
+                        <span class="text-gray-700">Belum pernah, tapi ingin</span>
+                    </label>
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="radio" name="konser" value="TidakMinat" class="w-5 h-5 text-purple-600 focus:ring-purple-500 border-gray-300">
+                        <span class="text-gray-700">Tidak terlalu berminat dengan live music</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Pertanyaan 10: Textarea -->
+            <div class="bg-white rounded-lg shadow-sm mb-4 p-6 border border-gray-200 transition-all duration-200 focused-input hover:shadow-md">
+                <label class="block text-base font-medium text-gray-800 mb-4">Sebutkan 1 lagu yang menurut Anda akan menjadi 'Lagu Terbaik Tahun Ini'?</label>
+                <textarea name="rekomendasi" rows="1" class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-purple-600 transition-colors bg-transparent placeholder-gray-400 resize-none" placeholder="Judul Lagu - Artis"></textarea>
+            </div>
+
+            <!-- Tombol Submit -->
+            <div class="flex justify-between items-center mt-6 mb-12">
+                <button type="submit" class="bg-purple-700 hover:bg-purple-800 text-white font-medium py-2 px-8 rounded shadow transition-colors duration-200">
+                    Kirim
+                </button>
+                <button type="button" class="text-purple-700 hover:text-purple-900 text-sm font-medium" onclick="resetForm()">
+                    Kosongkan Formulir
+                </button>
+            </div>
+
+            <!-- BAGIAN DATA RESPONSES (HIDDEN / SECURE) -->
+            <div id="responsesContainer" class="hidden bg-white rounded-lg shadow-sm border border-gray-200 mb-12 overflow-hidden">
+                <div class="bg-gray-800 px-6 py-4 flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-database text-white text-xl"></i>
+                        <h2 class="text-white font-medium text-lg">Admin Dashboard: Data Responden</h2>
+                    </div>
+                    <button onclick="hideAdminPanel()" class="text-gray-300 hover:text-white text-sm">
+                        <i class="fas fa-times"></i> Tutup Panel
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left text-gray-500">
+                        <thead class="text-xs text-gray-700 uppercase bg-gray-50 border-b">
+                            <tr>
+                                <th class="px-6 py-3">Timestamp</th>
+                                <th class="px-6 py-3">Nama</th>
+                                <th class="px-6 py-3">Genre</th>
+                                <th class="px-6 py-3">Platform</th>
+                                <th class="px-6 py-3">Rekomendasi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="responseTableBody" class="bg-white divide-y divide-gray-200">
+                            <!-- Data akan masuk di sini -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-4 bg-gray-50 text-xs text-gray-500 text-center border-t">
+                    Mode Administrator Aktif. Jangan lupa menutup panel setelah selesai.
+                </div>
+            </div>
+            
+            <div class="text-center text-xs text-gray-500 pb-8">
+                Konten ini tidak dibuat atau didukung oleh Google. - <a href="#" class="underline">Laporkan Penyalahgunaan</a> - <a href="#" class="underline">Persyaratan Layanan</a>
+                <br> <span class="font-bold text-gray-400">Google Formulir Replika</span>
+                <!-- Tombol Rahasia Admin Login -->
+                <br><br>
+                <a href="javascript:void(0)" onclick="adminLogin()" class="text-gray-400 hover:text-purple-600 transition-colors">
+                    <i class="fas fa-lock text-[10px]"></i> Admin Login
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Modal Sukses (Hidden by default) -->
+    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 px-4">
+        <div class="bg-white rounded-lg shadow-xl p-8 max-w-lg w-full modal-animate relative max-h-[90vh] overflow-y-auto">
+            <div class="text-center">
+                <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-green-100 mb-4">
+                    <i class="fas fa-check text-2xl text-green-600"></i>
+                </div>
+                <h3 class="text-xl font-medium text-gray-900 mb-2">Jawaban Direkam!</h3>
+                <p class="text-gray-500 mb-6 text-sm">Terima kasih telah berpartisipasi. Jawaban Anda telah tersimpan dengan aman.</p>
+                
+                <div class="flex space-x-2">
+                    <!-- Tombol Lihat Data DIHAPUS agar user biasa tidak bisa melihat -->
+                    <button onclick="closeModal()" class="flex-1 bg-white border border-gray-300 text-gray-700 font-medium py-2 rounded hover:bg-gray-50 transition-colors">
+                        Tutup
+                    </button>
+                    <button onclick="closeModalAndReset()" class="flex-1 bg-purple-600 text-white font-medium py-2 rounded hover:bg-purple-700 transition-colors">
+                        Isi Lagi
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Array untuk menyimpan data (Simulasi Database)
+        let responses = [];
+
+        // Logic untuk menangani submit form
+        document.getElementById('musicForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Mencegah reload halaman
+
+            const formData = new FormData(this);
+            const timestamp = new Date().toLocaleString('id-ID');
+            
+            // Mengambil nilai
+            const nama = formData.get('nama') || '-';
+            const genre = formData.get('genre') || '-';
+            
+            // Handle multiple checkbox for Platform
+            let platforms = [];
+            document.querySelectorAll('input[name="platform"]:checked').forEach((checkbox) => {
+                platforms.push(checkbox.value);
+            });
+            const platformStr = platforms.length > 0 ? platforms.join(', ') : '-';
+            
+            const rekomendasi = formData.get('rekomendasi') || '-';
+
+            // Masukkan ke array responses
+            responses.push({
+                timestamp, nama, genre, platform: platformStr, rekomendasi
+            });
+
+            // Update data di background (Tabel tetap tersembunyi)
+            updateResponseTable();
+
+            // Tampilkan Modal Sukses (Hanya ucapan terima kasih)
+            const modal = document.getElementById('successModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            // CATATAN: Container tabel TIDAK dimunculkan di sini.
+        });
+
+        function updateResponseTable() {
+            const tbody = document.getElementById('responseTableBody');
+            tbody.innerHTML = ''; // Reset isi tabel
+
+            // Loop array responses dan buat baris tabel
+            // Kita reverse agar data terbaru di atas
+            [...responses].reverse().forEach(data => {
+                const row = `
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-gray-500">${data.timestamp}</td>
+                        <td class="px-6 py-4 font-medium text-gray-900">${data.nama}</td>
+                        <td class="px-6 py-4 text-gray-700"><span class="bg-purple-100 text-purple-800 text-xs font-semibold px-2 py-0.5 rounded">${data.genre}</span></td>
+                        <td class="px-6 py-4 text-gray-600 text-xs">${data.platform}</td>
+                        <td class="px-6 py-4 text-gray-600 italic">"${data.rekomendasi}"</td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        // Fungsi Menutup Modal
+        function closeModal() {
+            const modal = document.getElementById('successModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Fungsi Menutup Modal dan Reset
+        function closeModalAndReset() {
+            closeModal();
+            document.getElementById('musicForm').reset();
+            window.scrollTo(0, 0);
+        }
+
+        // Fungsi Reset Manual
+        function resetForm() {
+            if(confirm("Apakah Anda yakin ingin menghapus isian formulir ini?")) {
+                document.getElementById('musicForm').reset();
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // --- SISTEM ADMIN ---
+
+        // Fungsi Login Admin
+        function adminLogin() {
+            const password = prompt("Masukkan Password Administrator untuk melihat data:");
+            
+            // Password sederhana (hardcoded)
+            if (password === "admin123") {
+                const container = document.getElementById('responsesContainer');
+                container.classList.remove('hidden');
+                container.scrollIntoView({ behavior: 'smooth' });
+                alert("Akses Diterima. Panel Admin terbuka di bagian bawah.");
+            } else if (password !== null) {
+                alert("Password Salah! Akses ditolak.");
+            }
+        }
+
+        function hideAdminPanel() {
+            document.getElementById('responsesContainer').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
